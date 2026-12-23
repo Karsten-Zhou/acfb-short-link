@@ -2,6 +2,8 @@
 
 A Vue and Cloudflare Workers short-link workspace. The admin page creates, edits, copies and deletes entries. A short URL redirects to its saved HTTP or HTTPS destination, or returns its saved text as a plain-text response.
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Karsten-Zhou/acfb-short-link)
+
 ## Status
 
 No authentication is implemented. The admin page, APIs and short links are publicly accessible to anyone who can reach the Worker. Do not deploy it publicly if the entries are sensitive.
