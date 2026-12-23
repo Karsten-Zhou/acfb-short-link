@@ -17,17 +17,18 @@ npm run dev
 
 Open the local address printed by Vite. The root redirects to `/admin`. The Cloudflare Vite plugin runs the Worker and emulates KV locally.
 
-The toolchain is [Vite+](https://viteplus.dev) (`vite-plus`), which provides dev, build, tests, linting (Oxlint) and formatting (Oxfmt):
+The toolchain is [Vite+](https://viteplus.dev) (`vite-plus`), which provides dev, build, tests, linting (Oxlint), formatting (Oxfmt) and TypeScript type-checking (tsrs):
 
 ```sh
 npm test          # vp test (Vitest)
 npm run lint      # vp lint (Oxlint, type-aware)
 npm run format    # vp fmt (Oxfmt)
-npm run build     # vue-tsc -b && vp build
-npm run check     # vp check (format + lint + type-check), tests, then build
+npm run build     # vp build
+npm run check     # vp check (format + lint + type-check)
+npm run deploy    # vp check && vp test && cf deploy
 ```
 
-`check` runs `vp check` first, then the tests and production build. `vp check` verifies formatting, lint and TypeScript types; `vp fmt` rewrites files in place. Lint, format and type-check settings live in the `lint` and `fmt` blocks of `vite.config.ts`.
+`vp check` is the single static-check command: it verifies formatting, lint and TypeScript types via `lint.options.typeAware` and `lint.options.typeCheck` in `vite.config.ts`. `vp fmt` rewrites files in place. Deploy runs the checks, tests, then `cf deploy` (which builds the Worker and assets).
 
 ## Entries
 
